@@ -1,0 +1,11 @@
+{
+  "name": "kranthi-observability-portfolio",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/site.test.cjs",
+    "check": "node --check site.js"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

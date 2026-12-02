@@ -3,10 +3,14 @@ const nav = document.querySelector('#navlinks');
 const compact = window.matchMedia('(max-width: 52rem)');
 
 function setMenu(open) {
+  const hidesFocusedLink = compact.matches && !open && nav.contains(document.activeElement);
+  const hidesFocusedMenu = !compact.matches && document.activeElement === menu;
   nav.hidden = compact.matches && !open;
   menu.hidden = !compact.matches;
   menu.setAttribute('aria-expanded', String(open));
   menu.textContent = open ? 'Close' : 'Menu';
+  if (hidesFocusedLink) menu.focus();
+  if (hidesFocusedMenu) nav.querySelector('a')?.focus();
 }
 
 setMenu(false);
@@ -23,7 +27,9 @@ nav.addEventListener('click', event => {
   const link = event.target.closest('a');
   if (!link) return;
   setMenu(false);
-  const section = document.querySelector(link.hash);
+  if (link.origin !== location.origin || link.pathname !== location.pathname || !link.hash) return;
+  const section = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+  if (!section) return;
   section.tabIndex = -1;
   section.focus({ preventScroll: true });
 });
@@ -40,10 +46,12 @@ function showInitials() {
 photo.addEventListener('error', showInitials);
 if (photo.complete && !photo.naturalWidth) showInitials();
 
-const today = new Date().toISOString().slice(0, 10);
+// Issuer dates have no time zone; keep the last valid day in the visitor's local calendar.
+const now = new Date();
+const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 document.querySelectorAll('[data-expiry]').forEach(status => {
   const expired = status.dataset.expiry < today;
   status.textContent = expired ? 'Expired' : 'Expires';
   status.closest('.validity').classList.toggle('expired', expired);
 });
-document.querySelector('#year').textContent = new Date().getFullYear();
+document.querySelector('#year').textContent = now.getFullYear();
