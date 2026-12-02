@@ -89,6 +89,8 @@ h3 { font-size: 1.2rem; line-height: 1.3; letter-spacing: -.025em; }
 .case-body dt { font-weight: 680; margin-bottom: .28rem; }
 .case-body dd { color: var(--muted); }
 .tech { margin-top: 1.3rem; padding-top: .85rem; border-top: 1px solid var(--line); color: var(--teal); font: .85rem/1.6 var(--mono); }
+.source-link { margin-top: .6rem; }
+.source-link a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--teal); overflow-wrap: anywhere; }
 .tint { background: var(--soft); border-block: 1px solid var(--line); }
 .about { align-items: start; }
 .prose p + p { margin-top: .8rem; }
